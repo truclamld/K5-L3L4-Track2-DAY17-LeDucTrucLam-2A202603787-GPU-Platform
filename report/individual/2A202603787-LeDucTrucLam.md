@@ -81,3 +81,5 @@ Mình đã dùng OpenAI Codex hỗ trợ cho việc viết code và tổng hợp
 ## 7. Tài liệu tham khảo
 
 Liệt kê nguồn code, dữ liệu và tài liệu ngoài repo đã sử dụng, kèm link và phần được tham khảo. Nếu không dùng nguồn ngoài, ghi rõ.
+
+Không sử dụng nguồn ngoài.
