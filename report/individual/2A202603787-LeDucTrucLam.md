@@ -4,13 +4,13 @@
 
 ## 1. Thông tin học viên
 
-- Họ và tên:
-- MSSV:
-- Lớp:
-- Email:
-- Link repo bài nộp:
-- Ngày học Day17 theo lịch lớp:
-- Môi trường S1 và laptop S2:
+- Họ và tên: Lê Đức Trúc Lâm
+- MSSV: 2A202603787
+- Lớp: L3L4 - Track 2
+- Email: 26ai.lamldt@vinuni.edu.vn
+- Link repo bài nộp: https://github.com/truclamld/K5-L3L4-Track2-DAY17-LeDucTrucLam-2A202603787-GPU-Platform
+- Ngày học Day17 theo lịch lớp: 01/02/2026
+- Môi trường S1 và laptop S2: Google Colab (S1), Macbook Pro M4 Pro (S2)
 - Nguồn S1: số đo GPU của mình hoặc fixture dự phòng; ghi rõ lựa chọn và lý do.
 
 ## 2. Tóm tắt cách làm
