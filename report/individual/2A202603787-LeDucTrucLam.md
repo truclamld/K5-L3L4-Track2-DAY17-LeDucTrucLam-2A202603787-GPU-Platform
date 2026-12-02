@@ -28,6 +28,7 @@ _Dẫn đến [STACK.md](../../submission/s1/STACK.md), [OPTIMISE.md](../../subm
 - [infer-b64](../../results/s1/bench_infer-b64.json): Tăng lên 64 inference batch. Throughput tăng từ 1.562 lên 2.533 ảnh/s (1,62×). p50 gần như giữ nguyên (5,37 → 5,43 ms/batch), p95 giảm từ 12,55 xuống 6,20 ms/batch. (Trích từ [OPTIMISE.md](../../submission/s1/OPTIMISE.md))
 - [train-amp](../../results/s1/bench_train-amp.json): Sử dụng F16 AMP để giảm thời gian train. Dẫu vậy, thời gian epoch lại nhích nhẹ chứ không giảm, tốc độ inference giảm còn 1.902 ảnh/s. Do vậy, tag này không giúp ích trong việc tối ưu hoá GPU.
 - [infer-amp](../../results/s1/bench_infer-amp.json) (tag được chọn): Sử dụng FP16 autocast trong quy trình inference để giảm thời gian forward với cùng 1 inference batch. Kết quả cho thấy Throughput tăng từ 2.533 lên 2.556 ảnh/s, p50 giảm từ 5,43 xuống 3,80 ms, p95 giảm từ 6,20 xuống 5,86 ms. Agreement đạt 99,95%. Đây là kết quả tốt nhất trong số các tag cấu hình.
+- [infer-amp-worker2](../../results/s1/bench_infer-amp-worker2.json): Tăng số nhân vGPU lên 2 nhằm rút ngắn lượt inference. Kết quả dù Inference tăng từ 2.556 lên 2.662 ảnh/s, nhưng p95 tăng từ 5,86 lên 16,69 ms/batch, cold start tăng từ 0,307 lên 0,410 s, và train giảm từ 810 xuống 792 ảnh/s. Tổng thời gian bị giảm, nên số GPU được trả về giá trị đầu trong `infer-amp`.
 
 ### S2 — Cụm worker
 
