@@ -2,8 +2,8 @@
 
 ## infer-b64
 
-- Nút thắt: Benchmark xử lý 2000 ảnh qua 125 batch, mỗi batch chạy qua 1 vòng inference để lấy dữ liệu, chuyển tensor và đồng bộ CUDA.
+- Nút thắt: Baseline xử lý 1.562 ảnh/s với batch 16 và p95 12,55 ms/batch. Benchmark chuyển dữ liệu và đồng bộ CUDA ở mỗi batch.
 - Thay đổi: Chỉ số `INFER_BATCH` được tăng từ 16 lên **64**. Mục đích nhằm kiểm tra việc gom nhiều ảnh hơn vào mỗi batch có giúp giảm thời gian xử lý hay không.
-- Số trước/sau: Throughput inference giảm từ 1.845,27 xuống 1.414,78 ảnh/s (0,77× baseline). p95 tăng từ 3,97 lên 19,52 ms/batch và cold start tăng từ 0,188 lên 0,230 s. Prediction agreement đạt 100% ở cả hai lượt.
-- Vì sao không giúp ích: Trên cùng 2000 ảnh, tổng thời gian đo trong infer_step giảm từ khoảng 436 xuống 236 ms, nhưng thời gian ngoài đoạn đo đó tăng từ khoảng 648 lên 1178 ms. Phần tăng này lớn hơn phần tiết kiệm, nên toàn lượt inference chậm hơn. 
+- Số trước/sau: Throughput tăng từ 1.562 lên 2.533 ảnh/s (1,62×). p50 gần như giữ nguyên (5,37 → 5,43 ms/batch), p95 giảm từ 12,55 xuống 6,20 ms/batch, và agreement giữ ở 100%. Cold start hiển thị 0,4 → 0,3 s theo log đã làm tròn.
+- Vì sao có ích: Mỗi batch chứa gấp bốn lần số ảnh trong khi p50 chỉ tăng 0,06 ms. Kết quả cho thấy batch 64 xử lý nhiều ảnh hơn mỗi giây trong lượt đo này. Benchmark chưa tách riêng các khâu để xác định phần đóng góp của việc giảm số lần đồng bộ.
 
